@@ -48,7 +48,7 @@ export const seed: Catalog = {
       "Open TaboMac.dmg and double-click Install TaboMac.",
       "Apple hasn't checked TaboMac yet, so macOS blocks it the first time. Close the message.",
       "Go to System Settings, then Privacy & Security, scroll down and click Open Anyway.",
-      "Follow the setup assistant. It installs TaboMac and starts it. If macOS blocks that copy too, allow it the same way.",
+      "In the setup assistant, click Continue, Install, then Done. TaboMac starts by itself, and macOS doesn't ask again.",
       "Allow TaboMac to control other apps. macOS 14 to 26 calls this Accessibility, and macOS 27 calls it Device Control and Data Access. From 27.3 it's System & App Protection Override: click +, add TaboMac, then choose Override System Protections. macOS warns you because this permission is very broad.",
       "To see live previews instead of app icons, also allow Screen Recording. Then hold ⌥ Option and press Tab.",
     ],

@@ -22,6 +22,7 @@ export default function Privacy() {
           <h2>TaboMac</h2>
           <p>TaboMac has no network code, so nothing it sees leaves your Mac. It takes window previews only while the switcher or a Dock panel is open, keeps them in memory, and drops them 30 seconds after the last panel closes. It never stores the keys you press. The only thing it saves is your settings.</p>
           <p>Two features ask for extra permission, and only when you click Allow. With Automation, TaboMac reads and controls what is playing in Spotify or Apple Music while that app's panel is open. With Calendars, it reads your events only while they are shown. It doesn't store or change them.</p>
+          <p>macOS marks downloaded apps and blocks them until you allow them. You do that once, for TaboMac's installer. The installer then checks the signature of the copy it installed and clears that mark from it, so macOS doesn't ask twice.</p>
           <h2>When you email us</h2>
           <p>We use your message and address to reply to you. To have them deleted, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
         </div>
