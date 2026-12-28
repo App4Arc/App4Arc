@@ -83,7 +83,8 @@ export function SnipoDemo() {
 
   return (
     <div className="sn">
-      <label htmlFor="sn-box">New message</label>
+      <div className="snwin">
+      <label htmlFor="sn-box"><i /><i /><i />New message</label>
       <div className="snfield">
         <textarea id="sn-box" ref={box} value={text} spellCheck={false} autoComplete="off" autoCapitalize="none"
           aria-describedby="sn-help" onKeyDown={key}
@@ -99,6 +100,7 @@ export function SnipoDemo() {
             <small>↑ ↓ to choose, Enter to insert</small>
           </div>
         )}
+      </div>
       </div>
       <div className="sntry">
         <span id="sn-help">Try typing</span>

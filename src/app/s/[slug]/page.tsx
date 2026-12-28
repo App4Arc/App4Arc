@@ -13,6 +13,7 @@ import { Scene } from "@/components/Scene";
 import { TaboDemo } from "@/components/tabomac/Demo";
 import { SnipoDemo } from "@/components/snipo/Demo";
 import { SnipoInstall } from "@/components/snipo/Install";
+import { SnipoPictures } from "@/components/snipo/Pictures";
 import { Steps } from "@/components/Steps";
 import { TopBar } from "@/components/TopBar";
 import { ThemeButton } from "@/components/ThemeButton";
@@ -70,7 +71,7 @@ export default async function AppSite({ params }: Props) {
             : <p className="facts">The first version is on its way.</p>}</div>}
       {latest && app.webUrl && <p className="onweb">Or <a href={app.webUrl}>open {app.name} on the web</a></p>}
       <p className="tag">{app.tagline}</p>
-      {short && <p className="about">{app.description}</p>}
+      {short && !snipo && <p className="about">{app.description}</p>}
     </>
   );
   return (
@@ -81,7 +82,8 @@ export default async function AppSite({ params }: Props) {
       </TopBar>
       <main id="top" className={special ? "compact" : undefined}>
         {special ? <><ClipoHero>{say}</ClipoHero><ClipoStory /></> : snipo ? (
-          <div className="snipo wrap"><div className="say">{say}</div><SnipoDemo /></div>
+          <><div className="snipo wrap"><div className="say">{say}</div><SnipoDemo /></div>
+          <div className="wrap"><SnipoPictures /></div></>
         ) : (
           <Scene tint={tabo ? undefined : app.color} className={`hero generic${tabo ? " tabo" : ""}`}>
             <div className="wrap over"><div className="say">{say}</div>

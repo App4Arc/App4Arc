@@ -65,15 +65,9 @@ export const seed: Catalog = {
     name: "Snipo",
     tagline: "Type a short code. Get the whole text.",
     description: "Save the things you write again and again, such as your address or a thank-you note. Type /home and Snipo puts in the rest.",
-    requirements: "64-bit Windows 10 or later, or a Mac with Apple silicon and macOS 13 or later",
-    features: [
-      "Works where you type: The Windows and Mac apps put your text into other apps, not just the browser.",
-      "Matches as you type: Start a shortcut and a list opens under the cursor. Press Enter to insert the one you want.",
-      "Folders and today's date: Keep snippets in folders, and add the date or time so it's filled in for you.",
-      "The same on every computer: Sign in, and your snippets are there.",
-      "Encrypted before it's saved online: Only your password or recovery key opens your snippets. We can't read them, and if you lose both, nobody can get them back.",
-      "Password fields left alone: Snipo doesn't save what you type or send it anywhere.",
-    ],
+    requirements: "Windows 10 (64-bit) or macOS 13 (Apple silicon) and later",
+    // Its page shows pictures instead of a feature list. They are in components/snipo.
+    features: [],
     // Windows and Mac need different steps, so they are in components/snipo/Install.tsx.
     steps: [],
     color: "#111111",
