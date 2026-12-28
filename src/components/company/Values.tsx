@@ -5,7 +5,7 @@ import { Mark } from "./Mark";
 
 const VALUES = [
   ["One job each", "An app should do one thing and do it well. ClipoMac remembers what you copy. That's all it does."],
-  ["Your data stays with you", "ClipoMac encrypts your history on your own Mac. Nothing in it sends your clips anywhere."],
+  ["Your data stays with you", "ClipoMac encrypts your history on your own Mac. Snipo keeps your snippets online so every computer has them, but encrypts them before they leave yours."],
   ["Small and quick", "ClipoMac is under 2 MB. It waits in the menu bar and opens with one shortcut."],
   ["Nothing hidden", "ClipoMac's source code is on GitHub, so you can read what it does before you install it."],
 ];

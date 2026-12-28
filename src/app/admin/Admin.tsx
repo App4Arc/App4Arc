@@ -143,7 +143,7 @@ function Editor({ app, links, onSaved, onDone }: { app: App | null; links: Links
       let catalog = await api("apps", "POST", {
         isNew: !created.current, allowEmpty: created.current, slug, name, color, icon: iconUrl, screenshots: shotUrls,
         tagline: d.get("tagline"), description: d.get("description"), requirements: d.get("requirements"),
-        features: lines("features"), steps: lines("steps"), sourceUrl: d.get("sourceUrl"), hidden: d.get("hidden") === "on",
+        features: lines("features"), steps: lines("steps"), sourceUrl: d.get("sourceUrl"), webUrl: d.get("webUrl"), hidden: d.get("hidden") === "on",
         releasesRepo: from === "repo" ? d.get("releasesRepo") : "",
       });
       created.current = true;
@@ -252,6 +252,7 @@ function Editor({ app, links, onSaved, onDone }: { app: App | null; links: Links
           <label className="fld"><span>Features</span><textarea name="features" rows={5} placeholder="Search: Find any clip in a second." defaultValue={app?.features.join("\n")} /><small>One per line. Text before a colon becomes the title.</small></label>
           <label className="fld"><span>Install steps</span><textarea name="steps" rows={4} defaultValue={app?.steps.join("\n")} /><small>One per line. They are numbered for you.</small></label>
           <label className="fld"><span>Source code link</span><input name="sourceUrl" type="url" placeholder="https://github.com/…" defaultValue={app?.sourceUrl} /></label>
+          <label className="fld"><span>Web version link</span><input name="webUrl" type="url" placeholder="https://…" defaultValue={app?.webUrl} /><small>Leave empty if the app has none.</small></label>
           <div className="tabs"><label><input type="checkbox" name="hidden" defaultChecked={app?.hidden} />Hide this app for now</label></div>
         </fieldset>
 

@@ -11,6 +11,8 @@ import { Download } from "@/components/Download";
 import { Mark } from "@/components/company/Mark";
 import { Scene } from "@/components/Scene";
 import { TaboDemo } from "@/components/tabomac/Demo";
+import { SnipoDemo } from "@/components/snipo/Demo";
+import { SnipoInstall } from "@/components/snipo/Install";
 import { Steps } from "@/components/Steps";
 import { TopBar } from "@/components/TopBar";
 import { ThemeButton } from "@/components/ThemeButton";
@@ -50,6 +52,7 @@ export default async function AppSite({ params }: Props) {
     : "";
   const special = app.slug === "clipomac";
   const tabo = app.slug === "tabomac";
+  const snipo = app.slug === "snipo";
   const shot = app.screenshots[0];
   const gallery = special ? app.screenshots : app.screenshots.slice(1);
   // A short description sits under the download. A long one gets its own section below.
@@ -59,10 +62,13 @@ export default async function AppSite({ params }: Props) {
       <AppIcon app={app} />
       <h1 style={{ "--len": Math.max(5, app.name.length) } as CSSProperties}>{app.name}</h1>
       {latest
-        ? <Download files={latest.files} facts={facts} hasSteps={special || app.steps.length > 0} />
-        : <div className="get">{app.releasesRepo
+        ? <Download files={latest.files} facts={facts} hasSteps={special || snipo || app.steps.length > 0} />
+        : <div className="get">{app.webUrl
+            ? <><a className="btn big" href={app.webUrl}>Open {app.name} on the web</a>{app.releasesRepo && <p className="facts">The desktop apps are on their way.</p>}</>
+            : app.releasesRepo
             ? <a className="btn big" href={`https://github.com/${app.releasesRepo}/releases`}>See downloads on GitHub</a>
             : <p className="facts">The first version is on its way.</p>}</div>}
+      {latest && app.webUrl && <p className="onweb">Or <a href={app.webUrl}>open {app.name} on the web</a></p>}
       <p className="tag">{app.tagline}</p>
       {short && <p className="about">{app.description}</p>}
     </>
@@ -74,7 +80,9 @@ export default async function AppSite({ params }: Props) {
         <nav className="nav"><a href={`https://${ROOT}/apps`}>All apps</a><ThemeButton />{special && latest && <a className="btn small topget" href={latest.files[0].url}>Download</a>}</nav>
       </TopBar>
       <main id="top" className={special ? "compact" : undefined}>
-        {special ? <><ClipoHero>{say}</ClipoHero><ClipoStory /></> : (
+        {special ? <><ClipoHero>{say}</ClipoHero><ClipoStory /></> : snipo ? (
+          <div className="snipo wrap"><div className="say">{say}</div><SnipoDemo /></div>
+        ) : (
           <Scene tint={tabo ? undefined : app.color} className={`hero generic${tabo ? " tabo" : ""}`}>
             <div className="wrap over"><div className="say">{say}</div>
               {tabo ? <TaboDemo /> : shot && <div className="show"><img className="shot" src={shot} alt={`${app.name} on screen`} /></div>}</div>
@@ -97,7 +105,7 @@ export default async function AppSite({ params }: Props) {
               })}</ul>
             </section>
           )}
-          {special ? <ClipoInstall /> : app.steps.length > 0 && (
+          {special ? <ClipoInstall /> : snipo ? latest && <SnipoInstall /> : app.steps.length > 0 && (
             <section className="sec" id="install"><h2>How to install</h2><Steps steps={app.steps} name={app.name} slug={app.slug} /></section>
           )}
           {/* Release notes on GitHub are Markdown, so apps that follow a repo link there instead. */}
@@ -118,13 +126,13 @@ export default async function AppSite({ params }: Props) {
             </section>
           )}
         </div>
-        {latest && !special && (
+        {latest && !special && !snipo && (
           <Scene ground={tabo ? "tabo" : "bare"} tint={tabo ? undefined : app.color} className="closing night">
             <div className="wrap"><h2>Get {app.name}</h2><a className="btn big" href={latest.files[0].url}><ArrowDownToLine size={19} strokeWidth={2.2} aria-hidden />{platform(latest.files[0]) ? `Download for ${platform(latest.files[0])}` : "Download"}</a></div>
           </Scene>
         )}
       </main>
-      <footer className="foot"><div className="wrap"><a className="by" href={`https://${ROOT}`}><Mark className="mark" />Made by App4Arc</a>{app.releasesRepo && <a href={`https://github.com/${app.releasesRepo}/releases`}>All versions</a>}{app.sourceUrl && <a href={app.sourceUrl}>Source code</a>}</div></footer>
+      <footer className="foot"><div className="wrap"><a className="by" href={`https://${ROOT}`}><Mark className="mark" />Made by App4Arc</a>{latest && app.releasesRepo && <a href={`https://github.com/${app.releasesRepo}/releases`}>All versions</a>}{app.sourceUrl && <a href={app.sourceUrl}>Source code</a>}</div></footer>
     </>
   );
 }

@@ -55,6 +55,7 @@ export function cleanDetails(b: any): Omit<App, "slug" | "versions" | "createdAt
     screenshots: (Array.isArray(b.screenshots) ? b.screenshots : []).slice(0, 8).map(image).filter(Boolean),
     releasesRepo: cleanRepo(b.releasesRepo),
     sourceUrl: link(b.sourceUrl),
+    webUrl: link(b.webUrl),
     hidden: Boolean(b.hidden),
   };
 }

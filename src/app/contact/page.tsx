@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Contact App4Arc", description: "Get 
 
 const REASONS = [
   ["Get help with an app", "Tell us which app it is and what you were trying to do.", "Help with an app"],
-  ["Report a bug", "Include the app's version, your macOS version and what happened. A screenshot helps.", "Bug report"],
+  ["Report a bug", "Include the app's version, your Windows or macOS version and what happened. A screenshot helps.", "Bug report"],
   ["Suggest something", "An idea for one of our apps, or a problem you wish an app would solve.", "Suggestion"],
   ["Ask anything else", "Press, partnerships or a plain hello.", "Hello"],
 ];

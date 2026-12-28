@@ -7,7 +7,7 @@ import { displayHost, siteUrl } from "@/lib/hosts";
 import { platform } from "@/lib/format";
 
 /** Apps whose icon has its own 3D picture. */
-const MODELS: Record<string, Ground> = { clipomac: "icon", tabomac: "tabo" };
+const MODELS: Record<string, Ground> = { clipomac: "icon", tabomac: "tabo", snipo: "snipo" };
 
 export async function AppList({ level: Name = "h2" }: { level?: "h2" | "h3" }) {
   const host = (await headers()).get("host");
@@ -32,6 +32,7 @@ export async function AppList({ level: Name = "h2" }: { level?: "h2" | "h3" }) {
               <p>{app.tagline}</p>
               <a className="host" href={url}>{displayHost(app)}</a>
               {files.length > 0 && <a className="btn big" href={files.length === 1 ? files[0].url : url}><ArrowDownToLine size={19} strokeWidth={2.2} aria-hidden />{files.length === 1 && p ? `Download for ${p}` : "Download"}</a>}
+              {!files.length && app.webUrl && <a className="btn big" href={app.webUrl}>Open {app.name} on the web</a>}
             </div>
           </li>
         );

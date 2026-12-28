@@ -14,6 +14,8 @@ export type App = {
   /** GitHub repo whose Releases supply the downloads. Empty when files are uploaded here. */
   releasesRepo: string;
   sourceUrl: string;
+  /** Where the app runs in a browser, if it does. */
+  webUrl?: string;
   hidden: boolean;
   versions: Version[];
   createdAt: string;

@@ -8,8 +8,8 @@ function Layer({ name, depth, sizes = "(max-aspect-ratio: 16/9) 178vh, 100vw" }:
   ));
 }
 
-/** `icon` and `tabo` are ClipoMac's and TaboMac's icons standing in the sand. */
-export type Ground = "clip" | "icon" | "tabo" | "bare";
+/** `icon`, `tabo` and `snipo` are the icons of ClipoMac, TaboMac and Snipo standing in the sand. */
+export type Ground = "clip" | "icon" | "tabo" | "snipo" | "bare";
 
 /**
  * The desert behind every app. It is a sky layer and a ground layer that move apart as the pointer moves,
