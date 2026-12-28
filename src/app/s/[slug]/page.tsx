@@ -78,7 +78,7 @@ export default async function AppSite({ params }: Props) {
     <>
       <TopBar>
         <a className="brand" href="#top"><AppIcon app={app} />{app.name}</a>
-        <nav className="nav"><a href={`https://${ROOT}/apps`}>All apps</a><ThemeButton />{special && latest && <a className="btn small topget" href={latest.files[0].url}>Download</a>}</nav>
+        <nav className="nav"><a href={`https://${ROOT}/apps`}>All apps</a><ThemeButton />{snipo && <a className="btn small" href={`${app.webUrl}/account`}>Sign in</a>}{special && latest && <a className="btn small topget" href={latest.files[0].url}>Download</a>}</nav>
       </TopBar>
       <main id="top" className={special ? "compact" : undefined}>
         {special ? <><ClipoHero>{say}</ClipoHero><ClipoStory /></> : snipo ? (
