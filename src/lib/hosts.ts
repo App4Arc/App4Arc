@@ -5,7 +5,7 @@ export const ROOT = "app4arc.com";
 const OWN_ADDRESS = ["clipomac", "tabomac"];
 
 /** Addresses used before. Links to them are sent on to the new ones. */
-const OLD_ROOTS = ["app4arc.vercel.app", "app4arc.mahmudulmashrafe.com", "app.mahmudulmashrafe.com"];
+const OLD_ROOTS = ["app4arc.mahmudulmashrafe.com", "app.mahmudulmashrafe.com"];
 
 /** Pages of the company site. An app can't use these names, since its page would sit at the same address. */
 export const TAKEN = ["about", "admin", "api", "apps", "arcs", "contact", "download", "install", "privacy", "s", "scene", "seed", "www"];
@@ -22,9 +22,13 @@ function current(path: string): string {
   return slug && OWN_ADDRESS.includes(slug) ? siteUrl(slug) + (rest ?? "") : `https://${ROOT}${path}`;
 }
 
-/** What to do with a request: send it to another address, show an app's page, or neither. */
-export function route(host: string | null, path: string): { moved?: string; show?: string } {
+/** Vercel's own address for this site. It shows nothing, so that the site has one address. */
+const UNUSED = "app4arc.vercel.app";
+
+/** What to do with a request: refuse it, send it to another address, show an app's page, or none of these. */
+export function route(host: string | null, path: string): { gone?: boolean; moved?: string; show?: string } {
   const name = (host || "").toLowerCase().split(":")[0];
+  if (name === UNUSED) return { gone: true };
   for (const old of OLD_ROOTS) {
     if (name === old) return { moved: current(path) };
     if (name.endsWith("." + old)) {
