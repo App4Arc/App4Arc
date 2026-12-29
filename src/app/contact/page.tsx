@@ -1,26 +1,29 @@
 import type { Metadata } from "next";
-import { ChevronRight } from "lucide-react";
+import { Code2, Mail, MapPin } from "lucide-react";
+import { ContactForm } from "@/components/company/ContactForm";
 import { CopyEmail } from "@/components/company/CopyEmail";
 import { Shell } from "@/components/company/Shell";
-import { mailto } from "@/lib/company";
+import { GITHUB } from "@/lib/company";
 
-export const metadata: Metadata = { title: "Contact App4Arc", description: "Email App4Arc at mail@app4arc.com to get help with ClipoMac, TaboMac or Snipo, report a bug or suggest an idea.", alternates: { canonical: "/contact" } };
-
-const REASONS = [
-  ["Get help with an app", "Tell us which app it is, what you were trying to do and where you got stuck.", "Help with an app"],
-  ["Report a bug", "Include the app's version, your Windows, macOS or Linux version and what happened. A screenshot helps.", "Bug report"],
-  ["Suggest something", "An idea for one of our apps, or a problem you wish an app would solve.", "Suggestion"],
-  ["Ask anything else", "Privacy, press, partnerships or a plain hello.", "Hello"],
-];
+export const metadata: Metadata = { title: "Contact App4Arc", description: "Send App4Arc a message to get help with ClipoMac, TaboMac or Snipo, report a bug or suggest an idea, or email mail@app4arc.com.", alternates: { canonical: "/contact" } };
 
 export default function Contact() {
   return (
     <Shell at="/contact">
-      <div className="wrap page contact">
-        <div><h1>Contact us</h1><p className="intro">Write to us about any of our apps. Pick a reason and your email app opens with the subject filled in, or use the address below.</p><CopyEmail /></div>
-        <ul>{REASONS.map(([name, text, subject]) => (
-          <li key={name}><a href={mailto(subject)}><span><strong>{name}</strong><small>{text}</small></span><ChevronRight size={22} aria-hidden /></a></li>
-        ))}</ul>
+      <div className="wrap page">
+        <h1>Get in touch</h1>
+        <p className="intro">Get help with an app, report a bug or suggest an idea. We read every message and reply by email.</p>
+        <div className="contact">
+          <section className="panel" aria-labelledby="details">
+            <h2 id="details">Contact details</h2>
+            <ul>
+              <li><Mail size={20} aria-hidden /><div><small>Email</small><CopyEmail /></div></li>
+              <li><MapPin size={20} aria-hidden /><div><small>Location</small><strong>Dhaka, Bangladesh</strong></div></li>
+              <li><Code2 size={20} aria-hidden /><div><small>GitHub</small><a href={GITHUB}>github.com/App4Arc</a></div></li>
+            </ul>
+          </section>
+          <ContactForm />
+        </div>
       </div>
     </Shell>
   );

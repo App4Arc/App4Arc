@@ -42,18 +42,20 @@ export default function Privacy() {
           <p>Snipo has to notice what you type to spot a shortcut. The Windows, Mac and Linux apps keep at most the last 64 characters in memory, and never save or send them. Password fields are left alone. How often you use each snippet is counted on your computer only.</p>
           <p>The Windows, Mac and Linux apps ask GitHub every six hours whether there is a new version, and tell you if there is. The request says nothing about you or your snippets, though GitHub receives your IP address. Nothing is installed by itself.</p>
           <p>You can delete your account, and everything stored with it, on <a href="https://snipo.app4arc.com/account">your account page</a>.</p>
-          <h2>When you email us</h2>
-          <p>We use your message and address to reply to you, and for nothing else. Our mailbox is hosted by Zoho Mail in India.</p>
+          <h2 id="contact">When you write to us</h2>
+          <p>We use your message, name and address to reply to you, and for nothing else. Our mailbox is hosted by Zoho Mail in India.</p>
+          <p>The form on our contact page is delivered to that mailbox by a service called FormSubmit. It receives what you type in the form and your IP address, and it keeps a copy of the messages it delivers. If you would rather not use it, email us directly.</p>
           <h2>Who else receives something</h2>
-          <p>We use four companies to run the website and the apps. Each receives only what its part needs:</p>
+          <p>We use five companies to run the website and the apps. Each receives only what its part needs:</p>
           <ul>
             <li><a href="https://vercel.com/legal/privacy-policy">Vercel</a> hosts our websites and receives your IP address when you open a page.</li>
             <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> stores the app downloads and receives your IP address when you download one, or when one of our apps looks for an update.</li>
             <li><a href="https://supabase.com/privacy">Supabase</a> stores Snipo accounts and encrypted snippets, and receives your IP address when Snipo connects.</li>
             <li><a href="https://www.zoho.com/privacy.html">Zoho</a> stores the emails you send us.</li>
+            <li><a href="https://formsubmit.co/">FormSubmit</a> delivers the contact form, and receives your message and IP address when you send it.</li>
           </ul>
           <h2>Seeing or deleting your information</h2>
-          <p>ClipoMac and TaboMac keep their data on your Mac, so it is already in your hands. For Snipo, deleting your account removes your email address and snippets from our database. To see or delete the emails you sent us, or if you can&apos;t get into your Snipo account, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+          <p>ClipoMac and TaboMac keep their data on your Mac, so it is already in your hands. For Snipo, deleting your account removes your email address and snippets from our database. To see or delete the messages you sent us, or if you can&apos;t get into your Snipo account, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
           <h2>Changes to this page</h2>
           <p>When an app or this website starts to handle your information differently, we update this page and the date at the top.</p>
         </div>
