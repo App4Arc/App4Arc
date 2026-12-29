@@ -46,6 +46,6 @@ Type a short code. Get the whole text.
 
 <br><br>
 
-<a href="mailto:mail.app4arc@gmail.com">mail.app4arc@gmail.com</a>
+<a href="mailto:mail.app4arc@gmail.com">mail@app4arc@gmail.com</a>
 
 </div>
