@@ -11,7 +11,7 @@ const clipo = { id: 1, tag_name: "v1.0.0", draft: false, prerelease: false, body
   assets: [{ id: 2, name: "ClipoMac.dmg", size: 2400000, browser_download_url: "https://github.com/mahmudulmashrafe/ClipoMac/releases/download/v1.0.0/ClipoMac.dmg" }] };
 const tabo = { ...clipo, id: 3, assets: [{ id: 4, name: "TaboMac.dmg", size: 1300000, browser_download_url: "https://github.com/mahmudulmashrafe/TaboMac/releases/download/v1.0.0/TaboMac.dmg" }] };
 
-const snipo = { ...clipo, id: 5, assets: [["Snipo-1.0.0.dmg", 118e6], ["Snipo-Setup-1.0.0.exe", 113e6]].map(([name, size], i) => ({ id: 6 + i, name, size, browser_download_url: `https://github.com/mahmudulmashrafe/snipo/releases/download/v1.0.0/${name}` })) };
+const snipo = { ...clipo, id: 5, assets: [["Snipo-1.0.0.dmg", 118e6], ["Snipo-Setup-1.0.0.exe", 113e6], ...(process.env.LINUX ? [["Snipo-1.0.0.deb", 9e7], ["Snipo-1.0.0.rpm", 9e7]] : [])].map(([name, size], i) => ({ id: 6 + i, name, size, browser_download_url: `https://github.com/mahmudulmashrafe/snipo/releases/download/v1.0.0/${name}` })) };
 
 http.createServer(async (req, res) => {
   const chunks = []; for await (const c of req) chunks.push(c);

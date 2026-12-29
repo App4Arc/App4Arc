@@ -2,20 +2,19 @@
 import { useState } from "react";
 import { ArrowDownToLine } from "lucide-react";
 import type { AppFile } from "@/lib/types";
-import { platform } from "@/lib/format";
+import { fileLabel } from "@/lib/format";
 
 export function Download({ files, facts, hasSteps }: { files: AppFile[]; facts: string; hasSteps: boolean }) {
   const [started, setStarted] = useState("");
-  const labels = files.map(platform);
   return (
     <div className="get">
       <div className="dls">
         {files.map((f, i) => {
-          const unique = labels[i] && labels.filter((l) => l === labels[i]).length === 1;
+          const label = fileLabel(f, files);
           return (
             <a key={f.url} className={`btn big${i ? " plain" : ""}`} href={f.url} onClick={() => setStarted(f.name)}>
               <ArrowDownToLine size={19} strokeWidth={2.2} aria-hidden />
-              {files.length > 1 && !unique ? f.name : labels[i] ? `Download for ${labels[i]}` : "Download"}
+              {label ? `Download for ${label}` : files.length > 1 ? f.name : "Download"}
             </a>
           );
         })}

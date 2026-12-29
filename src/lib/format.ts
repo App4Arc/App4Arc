@@ -10,6 +10,15 @@ export function date(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Dhaka" });
 }
 
+/** What to call a file's button when there are several files, such as "Linux (.deb)" beside "Linux (.rpm)". */
+export function fileLabel(file: AppFile, all: AppFile[]): string {
+  const p = platform(file);
+  if (!p || all.filter((f) => platform(f) === p).length === 1) return p;
+  const ending = (f: AppFile) => f.name.match(/\.[a-z]+$/i)?.[0].toLowerCase() ?? "";
+  const own = ending(file);
+  return own && all.filter((f) => platform(f) === p && ending(f) === own).length === 1 ? `${p} (${own})` : "";
+}
+
 export function platform(file: AppFile): string {
   const n = file.name.toLowerCase();
   if (/\.(dmg|pkg)$/.test(n) || /mac|darwin/.test(n)) return "Mac";

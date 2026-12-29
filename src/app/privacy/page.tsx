@@ -9,7 +9,7 @@ export default function Privacy() {
     <Shell>
       <div className="wrap page">
         <h1>Privacy</h1>
-        <p className="intro">Last updated 28 December 2026</p>
+        <p className="intro">Last updated 29 December 2026</p>
         <div className="prose legal">
           <h2>This website</h2>
           <p>You don't need an account to use this site or download an app. To use Snipo you do, as explained below. We don't use advertising or analytics, and we don't set cookies for visitors.</p>
@@ -27,6 +27,7 @@ export default function Privacy() {
           <p>Snipo needs an account, so your snippets can follow you from one computer to another. Your computer encrypts them before they are sent, with a key made from your password. We never receive the password. If you lose both your password and your recovery key, nobody can open your snippets, and that includes us.</p>
           <p>Our database is hosted by Supabase in Mumbai, India. It holds your email address, your encrypted snippets and when each one last changed. From that we can tell roughly how many snippets you have and how big they are, but not what they say.</p>
           <p>Snipo has to notice what you type to spot a shortcut. The Windows and Mac apps keep at most the last 64 characters in memory, and never save or send them. Password fields are left alone. How often you use each snippet is counted on your computer only.</p>
+          <p>The Windows and Mac apps ask GitHub every six hours whether there is a new version, and tell you if there is. The request says nothing about you or your snippets, though GitHub receives your IP address. Nothing is installed by itself.</p>
           <p>You can delete your account, and everything stored with it, on <a href="https://snipo-app.vercel.app/account">your account page</a>.</p>
           <h2>When you email us</h2>
           <p>We use your message and address to reply to you. To have them deleted, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
