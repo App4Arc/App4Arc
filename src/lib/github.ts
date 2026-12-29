@@ -131,7 +131,7 @@ export async function getVersions(app: App): Promise<Version[]> {
       version: r.tag_name.replace(/^v(?=\d)/i, ""),
       date: r.published_at,
       // Leave out the changelog link that GitHub adds by itself.
-      notes: (r.body || "").replace(/^\s*\*\*Full Changelog\*\*:.*$/gim, "").trim(),
+      notes: (r.body || "").replace(/^\s*\*\*Full Changelog\*\*:.*$/gim, "").replace(/^Build \d+\s*$/gm, "").replace(/\*\*|`/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").trim(),
       files: r.assets.filter((a) => !/\.(sha\d+|sig|asc|blockmap|ya?ml|json|txt)$/i.test(a.name)).map(toFile).sort((a, b) => rank(a) - rank(b)),
     })).filter((v) => v.files.length);
   } catch {
