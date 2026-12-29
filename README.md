@@ -1,6 +1,6 @@
 # App sites
 
-Upload an app once and it gets its own page and link. The code is at github.com/App4Arc/App4Arc_Website; pushing to main publishes it.
+Upload an app once and it gets its own page and link. The code is at github.com/App4Arc/App4Arc; pushing to main publishes it.
 
 | Address | What it is |
 | --- | --- |
