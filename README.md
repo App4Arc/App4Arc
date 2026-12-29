@@ -1,66 +1,51 @@
-# App sites
+<a href="https://app4arc.vercel.app">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.webp">
+    <img src=".github/readme/hero-light.webp" width="100%" alt="App4Arc: useful apps that stay out of your way">
+  </picture>
+</a>
 
-Upload an app once and it gets its own page and link. The code is at github.com/App4Arc/App4Arc; pushing to main publishes it.
+<p align="center">
+  <a href="https://app4arc.vercel.app"><img src=".github/readme/button-website.svg" height="40" alt="Open the website"></a>
+</p>
 
-| Address | What it is |
-| --- | --- |
-| `app4arc.vercel.app` | App4Arc's company site: Home, Apps, About, Contact and Privacy |
-| `app4arc.vercel.app/clipomac` | ClipoMac's own page |
-| `app4arc.vercel.app/clipomac/download` | Always downloads the newest file |
-| `app4arc.vercel.app/admin` | Where you add, update and remove apps |
+<p align="center">
+  <a href="#tabomac"><img src="public/seed/tabomac.png" width="72" alt="TaboMac"></a>&nbsp;&nbsp;
+  <a href="#clipomac"><img src="public/seed/clipomac.png" width="72" alt="ClipoMac"></a>&nbsp;&nbsp;
+  <a href="#snipo"><img src="public/seed/snipo.png" width="72" alt="Snipo"></a>
+</p>
 
-Files are stored in GitHub Releases. The app list and images are stored in the same GitHub repo, so there is no database.
+<div align="center">
 
-Keep `app-files` separate from this repo. Otherwise every app you add would redeploy the whole site.
+## TaboMac
 
-## Set it up (once, about 10 minutes)
+Windows-style Alt+Tab and Dock previews for your Mac.
 
-**1. Make a repo for the files.** On GitHub, create a **public** repo called `app-files` and tick "Add a README".
+<a href="https://app4arc.vercel.app/tabomac"><img src=".github/readme/tabomac.webp" width="620" alt="TaboMac switches between open windows and shows previews above the Dock"></a>
 
-**2. Make a GitHub token.** GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token.
-Repository access: only `app-files`. Permissions: **Contents: Read and write**. Copy the token.
-Note the expiry date. When it expires, make a new one and replace `GITHUB_TOKEN` in Vercel.
+<a href="https://app4arc.vercel.app/tabomac/download"><img src=".github/readme/button-download.svg" height="40" alt="Download TaboMac for Mac"></a>
+<a href="https://app4arc.vercel.app/tabomac"><img src=".github/readme/button-try.svg" height="40" alt="Try TaboMac in your browser"></a>
 
-**3. Deploy.** In Vercel, choose Add New → Project and import this repo, `app`. Before you deploy, add these environment variables:
+## ClipoMac
 
-| Name | Value |
-| --- | --- |
-| `ADMIN_PASSWORD` | A password you choose, 12 characters or more |
-| `GITHUB_REPO` | `App4Arc/app-files` |
-| `GITHUB_TOKEN` | The token from step 2 |
+Clipboard history for your Mac, encrypted on disk.
 
-**4. The address.** The site is `app4arc.vercel.app`, set in `src/lib/hosts.ts`. It used to be at `app4arc.mahmudulmashrafe.com`, with each app
-on its own subdomain, and before that at `app.mahmudulmashrafe.com`. A Vercel project in the founder's own account still holds those
-addresses and sends visitors on (`src/proxy.ts`). TaboMac and Snipo have old addresses built in, so keep it.
+<a href="https://app4arc.vercel.app/clipomac"><img src=".github/readme/clipomac.webp" width="620" alt="Copied things fly into ClipoMac's list, and a click pastes one again"></a>
 
-## Add an app
+<a href="https://app4arc.vercel.app/clipomac/download"><img src=".github/readme/button-download.svg" height="40" alt="Download ClipoMac for Mac"></a>
+<a href="https://app4arc.vercel.app/clipomac"><img src=".github/readme/button-try.svg" height="40" alt="Try ClipoMac in your browser"></a>
 
-Open `/admin`, sign in and choose **Add an app**. There are two ways to supply the download:
+## Snipo
 
-- **Upload files here**: up to 400 MB each. Good for any app.
-- **From a GitHub repo**: the site follows that repo's Releases. ClipoMac is set up this way, so a new release there appears on its site within about 5 minutes.
+Type a short code. Get the whole text.
 
-A Mac `.app` is really a folder, so upload a `.dmg` or `.zip` of it.
+<a href="https://app4arc.vercel.app/snipo"><img src=".github/readme/snipo.webp" width="620" alt="Typing /home and pressing Enter puts in a whole address"></a>
 
-Removing an app takes its page down. Its files stay in GitHub Releases until you delete them there.
+<a href="https://app4arc.vercel.app/snipo"><img src=".github/readme/button-snipo.svg" height="40" alt="Download Snipo for Windows, Mac or Linux"></a>
+<a href="https://snipo-app4arc.vercel.app"><img src=".github/readme/button-web.svg" height="40" alt="Use Snipo on the web"></a>
 
-## The company pages
+<br><br>
 
-The company's name, email and links are in `src/lib/company.ts`. The bar, footer, logo and arches are in `src/components/company/`, and each page's words are in its own folder in `src/app/`. The arches' pictures are in `public/arcs/`, one per arch, so they can rise and move separately. If a new app collects or sends any data, update `src/app/privacy/page.tsx` before you release it.
+<a href="mailto:mail.app4arc@gmail.com">mail.app4arc@gmail.com</a>
 
-## The pictures
-
-Every app opens on the same desert, tinted in the app's color: day in the light theme, night in the dark one. The first screenshot you add floats in it, or the icon if there is none.
-
-ClipoMac has its own page parts in `src/components/clipomac/`, with made-up clips. Its features are shown there as pictures, so the Features and Install steps boxes in `/admin` don't change that page. The install film and step pictures are in `public/install/`, and their words are in `Install.tsx`.
-
-The pictures in `public/scene/` were made for this site in Blender.
-
-## Try it on your computer
-
-```bash
-npm install
-npm run demo
-```
-
-This uses a pretend GitHub, so nothing real changes. Open http://localhost:3000/admin and sign in with `demo-password-123`. App pages open at addresses like http://localhost:3000/clipomac.
+</div>
