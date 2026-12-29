@@ -1,8 +1,8 @@
 export const ROOT = "app4arc.com";
 
 /** Apps whose page is at <slug>.<ROOT>. Each address must also be added in Vercel and to the domain's DNS.
- *  Snipo isn't one of them: snipo.<ROOT> is its web app, kept apart from this site because people's snippets are open there. */
-const OWN_ADDRESS = ["clipomac", "tabomac"];
+ *  snipo.<ROOT> belongs to the App4Arc/snipo project, which shows /s/snipo from here as its first page (site/vercel.json there). */
+const OWN_ADDRESS = ["clipomac", "tabomac", "snipo"];
 
 /** Pages of the company site. An app can't use these names, since its page would sit at the same address. */
 export const TAKEN = ["about", "admin", "api", "apps", "arcs", "contact", "download", "install", "privacy", "s", "scene", "seed", "www"];
@@ -27,6 +27,7 @@ export function route(host: string | null, path: string): { gone?: boolean; move
   const name = (host || "").toLowerCase().split(":")[0];
   if (name === UNUSED) return { gone: true };
   if (name === ROOT) {
+    if (/^\/snipo(\/|$)/.test(path)) return { show: "/nothing/here" }; // taken away on purpose, without a redirect
     const now = current(path);
     return now === `https://${ROOT}${path}` ? {} : { moved: now };
   }

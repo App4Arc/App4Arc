@@ -39,10 +39,10 @@ Clipboard history for your Mac, encrypted on disk.
 
 Type a short code. Get the whole text.
 
-<a href="https://app4arc.com/snipo"><img src=".github/readme/snipo.webp" width="620" alt="Typing /home and pressing Enter puts in a whole address"></a>
+<a href="https://snipo.app4arc.com"><img src=".github/readme/snipo.webp" width="620" alt="Typing /home and pressing Enter puts in a whole address"></a>
 
-<a href="https://app4arc.com/snipo"><img src=".github/readme/button-snipo.svg" height="40" alt="Download Snipo for Windows, Mac or Linux"></a>
-<a href="https://snipo.app4arc.com"><img src=".github/readme/button-web.svg" height="40" alt="Use Snipo on the web"></a>
+<a href="https://snipo.app4arc.com"><img src=".github/readme/button-snipo.svg" height="40" alt="Download Snipo for Windows, Mac or Linux"></a>
+<a href="https://snipo.app4arc.com/account"><img src=".github/readme/button-web.svg" height="40" alt="Use Snipo on the web"></a>
 
 <br><br>
 
