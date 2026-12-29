@@ -1,4 +1,4 @@
-/* Same quiet neutrals as mahmudulmashrafe.com. An app's own color appears only in its artwork. */
+/* Quiet neutrals. An app's own color appears only in its artwork. */
 :root {
   --bg: #fafaf9; --fg: #111214; --soft: #f1f0ed; --mute: #5d616c; --line: #e2e0da; --field: #ffffff;
   --bad: #b91c1c; --good: #15803d; --tint: #ffffff;
@@ -477,6 +477,12 @@ progress { width: 100%; height: .7rem; accent-color: var(--fg); }
 .prose { display: grid; gap: 1.15rem; max-width: 62ch; font-size: 1.15rem; line-height: 1.65; }
 .legal { margin-top: 1rem; font-size: 1.0625rem; }
 .legal h2 { font-size: 1.4rem; margin-top: 1.6rem; }
+.updated { margin-top: .6rem; color: var(--mute); }
+.legal ul { padding-left: 1.2rem; display: grid; gap: .6rem; }
+.sections h2 { font-size: 1.5rem; margin-top: 1.4rem; }
+.sections h2:first-child { margin-top: 0; }
+.apps .more, .apps .needs { margin-top: .7rem; font-size: 1.02rem; color: var(--mute); }
+.story dd { overflow-wrap: anywhere; }
 .story dl { display: grid; gap: 1.25rem; align-content: start; }
 .story dt { color: var(--mute); }
 .story dd { margin: 0; font-weight: 700; font-size: 1.1rem; }

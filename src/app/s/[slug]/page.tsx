@@ -71,7 +71,7 @@ export default async function AppSite({ params }: Props) {
             : <p className="facts">The first version is on its way.</p>}</div>}
       {latest && app.webUrl && <p className="onweb">Or <a href={app.webUrl}>open {app.name} on the web</a></p>}
       <p className="tag">{app.tagline}</p>
-      {short && !snipo && <p className="about">{app.description}</p>}
+      {short && <p className="about">{app.description}</p>}
     </>
   );
   return (

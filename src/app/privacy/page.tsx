@@ -2,15 +2,25 @@ import type { Metadata } from "next";
 import { Shell } from "@/components/company/Shell";
 import { EMAIL } from "@/lib/company";
 
-export const metadata: Metadata = { title: "Privacy at App4Arc", description: "What this website and App4Arc's apps do with your information.", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = { title: "Privacy at App4Arc", description: "What App4Arc's website, ClipoMac, TaboMac and Snipo store, where it is kept, who else receives it and how to have it deleted.", alternates: { canonical: "/privacy" } };
 
 export default function Privacy() {
   return (
     <Shell>
       <div className="wrap page">
         <h1>Privacy</h1>
-        <p className="intro">Last updated 29 December 2026</p>
+        <p className="intro">This page explains what App4Arc&apos;s website and apps store, where it is kept, who else receives it and how to have it deleted.</p>
+        <p className="updated">Last updated 30 December 2026</p>
         <div className="prose legal">
+          <h2>In short</h2>
+          <ul>
+            <li>We don&apos;t sell your information, show ads or use analytics.</li>
+            <li>ClipoMac and TaboMac keep everything on your Mac and send us nothing.</li>
+            <li>Snipo stores your email address and your snippets online. The snippets are encrypted first, and we can&apos;t read them.</li>
+            <li>You can delete your Snipo account yourself, at any time.</li>
+          </ul>
+          <h2>Who we are</h2>
+          <p>App4Arc is a small software company in Dhaka, Bangladesh. We make ClipoMac, TaboMac and Snipo, and we run app4arc.com and snipo.app4arc.com. For anything about privacy, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
           <h2>This website</h2>
           <p>You don't need an account to use this site or download an app. To use Snipo you do, as explained below. We don't use advertising or analytics, and we don't set cookies for visitors.</p>
           <p>Your browser remembers two things for you: whether you chose the light or dark theme, and which install steps you ticked off. Both stay in your browser.</p>
@@ -25,12 +35,25 @@ export default function Privacy() {
           <p>macOS marks downloaded apps and blocks them until you allow them. You do that once, for TaboMac's installer. The installer then checks the signature of the copy it installed and clears that mark from it, so macOS doesn't ask twice.</p>
           <h2>Snipo</h2>
           <p>Snipo needs an account, so your snippets can follow you from one computer to another. Your computer encrypts them before they are sent, with a key made from your password. We never receive the password. If you lose both your password and your recovery key, nobody can open your snippets, and that includes us.</p>
-          <p>Our database is hosted by Supabase in Mumbai, India. It holds your email address, your encrypted snippets and when each one last changed. From that we can tell roughly how many snippets you have and how big they are, but not what they say.</p>
+          <p>Our database is hosted by Supabase in Ireland. It holds your email address, your encrypted snippets and when each one last changed. From that we can tell roughly how many snippets you have and how big they are, but not what they say.</p>
+          <p>If you use Snipo on the web and choose to stay signed in, your browser keeps your sign-in. If you don&apos;t, it is gone when you close the tab.</p>
           <p>Snipo has to notice what you type to spot a shortcut. The Windows, Mac and Linux apps keep at most the last 64 characters in memory, and never save or send them. Password fields are left alone. How often you use each snippet is counted on your computer only.</p>
           <p>The Windows, Mac and Linux apps ask GitHub every six hours whether there is a new version, and tell you if there is. The request says nothing about you or your snippets, though GitHub receives your IP address. Nothing is installed by itself.</p>
           <p>You can delete your account, and everything stored with it, on <a href="https://snipo.app4arc.com/account">your account page</a>.</p>
           <h2>When you email us</h2>
-          <p>We use your message and address to reply to you. To have them deleted, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+          <p>We use your message and address to reply to you, and for nothing else. Our mailbox is hosted by Zoho Mail in India.</p>
+          <h2>Who else receives something</h2>
+          <p>We use four companies to run the website and the apps. Each receives only what its part needs:</p>
+          <ul>
+            <li><a href="https://vercel.com/legal/privacy-policy">Vercel</a> hosts our websites and receives your IP address when you open a page.</li>
+            <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> stores the app downloads and receives your IP address when you download one, or when Snipo looks for an update.</li>
+            <li><a href="https://supabase.com/privacy">Supabase</a> stores Snipo accounts and encrypted snippets, and receives your IP address when Snipo connects.</li>
+            <li><a href="https://www.zoho.com/privacy.html">Zoho</a> stores the emails you send us.</li>
+          </ul>
+          <h2>Seeing or deleting your information</h2>
+          <p>ClipoMac and TaboMac keep their data on your Mac, so it is already in your hands. For Snipo, deleting your account removes your email address and snippets from our database. To see or delete the emails you sent us, or if you can&apos;t get into your Snipo account, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+          <h2>Changes to this page</h2>
+          <p>When an app or this website starts to handle your information differently, we update this page and the date at the top.</p>
         </div>
       </div>
     </Shell>

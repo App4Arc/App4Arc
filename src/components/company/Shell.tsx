@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { ThemeButton } from "@/components/ThemeButton";
 import { TopBar } from "@/components/TopBar";
-import { COMPANY, EMAIL, FOUNDER, GITHUB } from "@/lib/company";
+import { COMPANY, EMAIL, GITHUB } from "@/lib/company";
 import { Mark } from "./Mark";
 
 const PAGES = [["/apps", "Apps"], ["/about", "About"], ["/contact", "Contact"]] as const;
@@ -20,13 +20,12 @@ export function Shell({ at, children }: { at?: string; children: ReactNode }) {
       <main>{children}</main>
       <footer className="foot cofoot">
         <div className="wrap">
-          <div><a className="brand" href="/"><Mark className="mark" />{COMPANY}</a><p>Made in Dhaka, Bangladesh</p></div>
+          <div><a className="brand" href="/"><Mark className="mark" />{COMPANY}</a><p>Small, useful apps for your computer.<br />Made in Dhaka, Bangladesh</p></div>
           <nav aria-label="Footer">
             <ul>{PAGES.map(([href, name]) => <li key={href}><a href={href}>{name}</a></li>)}<li><a href="/privacy">Privacy</a></li></ul>
             <ul>
               <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
               <li><a href={GITHUB}>GitHub</a></li>
-              <li><a href={FOUNDER}>Mahmudul Mashrafe</a></li>
             </ul>
           </nav>
         </div>
