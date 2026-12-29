@@ -1,7 +1,7 @@
-export const ROOT = "app4arc.vercel.app";
+export const ROOT = "app4arc.com";
 
 /** Addresses used before. Links to them are sent on to ROOT. */
-const OLD_ROOTS = ["app4arc.mahmudulmashrafe.com", "app.mahmudulmashrafe.com"];
+const OLD_ROOTS = ["app4arc.vercel.app", "app4arc.mahmudulmashrafe.com", "app.mahmudulmashrafe.com"];
 
 /** Pages of the company site. An app can't use these names, since its page would sit at the same address. */
 export const TAKEN = ["about", "admin", "api", "apps", "arcs", "contact", "download", "install", "privacy", "s", "scene", "seed"];
