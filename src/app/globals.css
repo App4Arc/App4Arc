@@ -618,6 +618,11 @@ progress { width: 100%; height: .7rem; accent-color: var(--fg); }
 .spform img { width: 2.2rem; }
 .spform i { width: 100%; height: 1.4rem; border: 1.5px solid var(--fg); border-radius: .35rem; }
 .spform b { justify-self: stretch; text-align: center; }
+.sppick { display: grid; justify-items: center; gap: .3rem; text-align: center; line-height: 1.3; }
+.sppick b { padding: .2rem .8rem; border-radius: .45rem; background: var(--fg); color: var(--bg); font-size: 1.2rem; }
+.sppick span + b { margin-top: .6rem; }
+.spask img { width: 2.4rem; }
+.stepnote code { font-weight: 600; }
 .spallow { display: flex; align-items: center; gap: .7rem; width: min(100%, 14rem); padding: .8rem; border: 2px solid var(--fg); border-radius: .7rem; background: var(--bg); }
 .spallow img { width: 2.3rem; }
 .spallow i { flex: none; margin-left: auto; width: 2.8rem; height: 1.6rem; border-radius: 1rem; background: radial-gradient(circle at calc(100% - .8rem) 50%, var(--bg) .55rem, transparent .6rem) var(--fg); }

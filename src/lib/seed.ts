@@ -65,7 +65,7 @@ export const seed: Catalog = {
     name: "Snipo",
     tagline: "Type a short code. Get the whole text.",
     description: "Save the things you write again and again, such as your address or a thank-you note. Type /home and Snipo puts in the rest.",
-    requirements: "Windows 10 (64-bit) or macOS 13 (Apple silicon) and later",
+    requirements: "Windows 10+ (64-bit), macOS 13+ (Apple silicon) or Linux (64-bit Intel or AMD)",
     // Its page shows pictures instead of a feature list. They are in components/snipo.
     features: [],
     // Windows and Mac need different steps, so they are in components/snipo/Install.tsx.
