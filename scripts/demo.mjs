@@ -8,10 +8,10 @@ const PORT = 4010, base = `http://localhost:${PORT}`;
 const files = new Map(), releases = new Map(), blobs = new Map();
 let id = 100;
 const clipo = { id: 1, tag_name: "v1.0.0", draft: false, prerelease: false, body: "First release.", published_at: "2026-12-24T17:00:00Z",
-  assets: [{ id: 2, name: "ClipoMac.dmg", size: 2400000, browser_download_url: "https://github.com/mahmudulmashrafe/ClipoMac/releases/download/v1.0.0/ClipoMac.dmg" }] };
-const tabo = { ...clipo, id: 3, assets: [{ id: 4, name: "TaboMac.dmg", size: 1300000, browser_download_url: "https://github.com/mahmudulmashrafe/TaboMac/releases/download/v1.0.0/TaboMac.dmg" }] };
+  assets: [{ id: 2, name: "ClipoMac.dmg", size: 2400000, browser_download_url: "https://github.com/App4Arc/ClipoMac/releases/download/v1.0.0/ClipoMac.dmg" }] };
+const tabo = { ...clipo, id: 3, assets: [{ id: 4, name: "TaboMac.dmg", size: 1300000, browser_download_url: "https://github.com/App4Arc/TaboMac/releases/download/v1.0.0/TaboMac.dmg" }] };
 
-const snipo = { ...clipo, id: 5, assets: [["Snipo-1.0.0.dmg", 118e6], ["Snipo-Setup-1.0.0.exe", 113e6], ...(process.env.LINUX ? [["Snipo-1.0.0.deb", 9e7], ["Snipo-1.0.0.rpm", 9e7]] : [])].map(([name, size], i) => ({ id: 6 + i, name, size, browser_download_url: `https://github.com/mahmudulmashrafe/snipo/releases/download/v1.0.0/${name}` })) };
+const snipo = { ...clipo, id: 5, assets: [["Snipo-1.0.0.dmg", 118e6], ["Snipo-Setup-1.0.0.exe", 113e6], ...(process.env.LINUX ? [["Snipo-1.0.0.deb", 9e7], ["Snipo-1.0.0.rpm", 9e7]] : [])].map(([name, size], i) => ({ id: 6 + i, name, size, browser_download_url: `https://github.com/App4Arc/snipo/releases/download/v1.0.0/${name}` })) };
 
 http.createServer(async (req, res) => {
   const chunks = []; for await (const c of req) chunks.push(c);
@@ -23,10 +23,10 @@ http.createServer(async (req, res) => {
     if (!b) return out(404, {});
     res.writeHead(200, x[1] === "dl" ? { "Content-Disposition": "attachment" } : {}); return res.end(b);
   }
-  if (p === "/repos/mahmudulmashrafe/ClipoMac/releases") return out(200, [clipo]);
-  if (p === "/repos/mahmudulmashrafe/TaboMac/releases") return out(200, [tabo]);
+  if (p === "/repos/App4Arc/ClipoMac/releases") return out(200, [clipo]);
+  if (p === "/repos/App4Arc/TaboMac/releases") return out(200, [tabo]);
   // SNIPO=0 shows the page as it is before the first release.
-  if (p === "/repos/mahmudulmashrafe/snipo/releases" && process.env.SNIPO !== "0") return out(200, [snipo]);
+  if (p === "/repos/App4Arc/snipo/releases" && process.env.SNIPO !== "0") return out(200, [snipo]);
   if (!p.startsWith("/repos/demo/files")) return out(404, { message: "Not Found" });
   if (req.headers.authorization !== "Bearer demo") return out(401, { message: "Bad credentials" });
   const q = p.slice("/repos/demo/files".length);

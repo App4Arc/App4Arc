@@ -1,6 +1,6 @@
 export const COMPANY = "App4Arc";
 export const EMAIL = "mail@mahmudulmashrafe.com";
-export const GITHUB = "https://github.com/mahmudulmashrafe";
+export const GITHUB = "https://github.com/App4Arc";
 export const FOUNDER = "https://mahmudulmashrafe.com";
 export const SUMMARY = "App4Arc is a small software company in Dhaka, Bangladesh. We make useful apps that stay out of your way.";
 

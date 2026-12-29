@@ -26,7 +26,7 @@ Note the expiry date. When it expires, make a new one and replace `GITHUB_TOKEN`
 | Name | Value |
 | --- | --- |
 | `ADMIN_PASSWORD` | A password you choose, 12 characters or more |
-| `GITHUB_REPO` | `mahmudulmashrafe/app-files` |
+| `GITHUB_REPO` | `App4Arc/app-files` |
 | `GITHUB_TOKEN` | The token from step 2 |
 
 **4. The address.** The site is `app4arc.vercel.app`, set in `src/lib/hosts.ts`. It used to be at `app4arc.mahmudulmashrafe.com`, with each app

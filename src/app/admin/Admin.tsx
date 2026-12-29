@@ -198,7 +198,7 @@ function Editor({ app, links, onSaved, onDone }: { app: App | null; links: Links
             <label><input type="radio" name="from" checked={from === "repo"} onChange={() => setFrom("repo")} />From a GitHub repo</label>
           </div>
           {from === "repo" ? (
-            <label className="fld"><span>GitHub repo</span><input name="releasesRepo" required placeholder="mahmudulmashrafe/ClipoMac" defaultValue={app?.releasesRepo} />
+            <label className="fld"><span>GitHub repo</span><input name="releasesRepo" required placeholder="App4Arc/ClipoMac" defaultValue={app?.releasesRepo} />
               <small>The site shows the files in that repo’s Releases. Publish a new Release there and the site updates within a few minutes.</small></label>
           ) : (
             <>

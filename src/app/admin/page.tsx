@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 const HELP: Record<string, string> = {
   ADMIN_PASSWORD: "the password you will type here, 12 characters or more",
-  GITHUB_REPO: "the public repo that stores your files, like mahmudulmashrafe/app-files",
+  GITHUB_REPO: "the public repo that stores your files, like App4Arc/app-files",
   GITHUB_TOKEN: "a GitHub token that can write to that repo",
 };
 
