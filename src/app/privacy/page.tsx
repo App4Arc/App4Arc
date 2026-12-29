@@ -15,7 +15,7 @@ export default function Privacy() {
           <h2>In short</h2>
           <ul>
             <li>We don&apos;t sell your information, show ads or use analytics.</li>
-            <li>ClipoMac and TaboMac keep everything on your Mac and send us nothing.</li>
+            <li>ClipoMac and TaboMac keep what they handle on your Mac and send us nothing.</li>
             <li>Snipo stores your email address and your snippets online. The snippets are encrypted first, and we can&apos;t read them.</li>
             <li>You can delete your Snipo account yourself, at any time.</li>
           </ul>
@@ -29,8 +29,10 @@ export default function Privacy() {
           <p>App downloads come from GitHub, which receives your IP address when you download a file. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> explains how it uses that.</p>
           <h2>ClipoMac</h2>
           <p>ClipoMac stores your clipboard history on your Mac, encrypted, with the key in your macOS Keychain. It has no code that sends your history to us or to anyone else.</p>
+          <p>ClipoMac asks GitHub every six hours whether there is a new version, and tells you if there is. The request says nothing about you or your clips, though GitHub receives your IP address. You can turn this off in Settings, and nothing is installed by itself.</p>
           <h2>TaboMac</h2>
-          <p>TaboMac has no network code, so nothing it sees leaves your Mac. It takes window previews only while the switcher or a Dock panel is open, keeps them in memory, and drops them 30 seconds after the last panel closes. It never stores the keys you press. The only thing it saves is your settings.</p>
+          <p>Nothing TaboMac sees leaves your Mac. It takes window previews only while the switcher or a Dock panel is open, keeps them in memory, and drops them 30 seconds after the last panel closes. It never stores the keys you press. The only thing it saves is your settings.</p>
+          <p>Like ClipoMac, TaboMac asks GitHub every six hours whether there is a new version. The request says nothing about you or your windows, though GitHub receives your IP address. You can turn this off in Settings.</p>
           <p>Two features ask for extra permission, and only when you click Allow. With Automation, TaboMac reads and controls what is playing in Spotify or Apple Music while that app's panel is open. With Calendars, it reads your events only while they are shown. It doesn't store or change them.</p>
           <p>macOS marks downloaded apps and blocks them until you allow them. You do that once, for TaboMac's installer. The installer then checks the signature of the copy it installed and clears that mark from it, so macOS doesn't ask twice.</p>
           <h2>Snipo</h2>
@@ -46,7 +48,7 @@ export default function Privacy() {
           <p>We use four companies to run the website and the apps. Each receives only what its part needs:</p>
           <ul>
             <li><a href="https://vercel.com/legal/privacy-policy">Vercel</a> hosts our websites and receives your IP address when you open a page.</li>
-            <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> stores the app downloads and receives your IP address when you download one, or when Snipo looks for an update.</li>
+            <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> stores the app downloads and receives your IP address when you download one, or when one of our apps looks for an update.</li>
             <li><a href="https://supabase.com/privacy">Supabase</a> stores Snipo accounts and encrypted snippets, and receives your IP address when Snipo connects.</li>
             <li><a href="https://www.zoho.com/privacy.html">Zoho</a> stores the emails you send us.</li>
           </ul>

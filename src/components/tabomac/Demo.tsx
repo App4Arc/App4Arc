@@ -169,8 +169,8 @@ export function TaboDemo() {
         {!cards.length ? <button type="button" onClick={reset}>Open the windows again</button>
           : open ? <>
             <button type="button" onClick={() => setAt((on + 1) % cards.length)}><kbd>Tab</kbd>Next window</button>
-            <button type="button" onClick={() => go(cards[on])}><kbd>⌥</kbd>Let go to switch</button>
-          </> : <button type="button" onClick={start}><kbd>⌥</kbd><kbd>Tab</kbd>Open the switcher</button>}
+            <button type="button" onClick={() => go(cards[on])}><kbd>⌘</kbd>Let go to switch</button>
+          </> : <button type="button" onClick={start}><kbd>⌘</kbd><kbd>Tab</kbd>Open the switcher</button>}
       </div>
       <p className="tbsaid" role="status">{said || <>Or <span className="tbpoint">point at</span><span className="tbtap">tap</span> an app in the Dock</>}</p>
     </div>
