@@ -126,7 +126,8 @@ export async function getVersions(app: App): Promise<Version[]> {
     // A token limited to one repo can still read public repos.
     if (!res.ok) return [];
     const list: Release[] = await res.json();
-    return list.filter((r) => !r.draft && !r.prerelease).map((r) => ({
+    // GitHub sorts by version number, which is wrong after the numbering starts again
+    return list.filter((r) => !r.draft && !r.prerelease).sort((x, y) => y.published_at.localeCompare(x.published_at)).map((r) => ({
       version: r.tag_name.replace(/^v(?=\d)/i, ""),
       date: r.published_at,
       // Leave out the changelog link that GitHub adds by itself.
