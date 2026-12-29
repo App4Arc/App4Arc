@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import http from "node:http";
 import https from "node:https";
 import type { App, AppFile, Catalog, Version } from "./types";
+import { platform } from "./format";
 import { seed } from "./seed";
 
 const API = process.env.GITHUB_API_URL || "https://api.github.com";
@@ -111,6 +112,10 @@ const toFile = (a: Asset): AppFile => ({
   ...(a.digest?.startsWith("sha256:") ? { sha256: a.digest.slice(7) } : {}),
 });
 
+// GitHub lists files by name. Show the systems most people use first.
+const ORDER = ["Windows", "Mac", "Linux"];
+const rank = (f: AppFile) => (ORDER.indexOf(platform(f)) + ORDER.length + 1) % (ORDER.length + 1);
+
 /** Newest first. Comes from the app's own repo when one is linked. */
 export async function getVersions(app: App): Promise<Version[]> {
   if (!app.releasesRepo) return app.versions;
@@ -126,7 +131,7 @@ export async function getVersions(app: App): Promise<Version[]> {
       date: r.published_at,
       // Leave out the changelog link that GitHub adds by itself.
       notes: (r.body || "").replace(/^\s*\*\*Full Changelog\*\*:.*$/gim, "").trim(),
-      files: r.assets.filter((a) => !/\.(sha\d+|sig|asc|blockmap|ya?ml|json|txt)$/i.test(a.name)).map(toFile),
+      files: r.assets.filter((a) => !/\.(sha\d+|sig|asc|blockmap|ya?ml|json|txt)$/i.test(a.name)).map(toFile).sort((a, b) => rank(a) - rank(b)),
     })).filter((v) => v.files.length);
   } catch {
     return [];
