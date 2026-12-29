@@ -40,7 +40,7 @@ export default function Privacy() {
           <p>Our database is hosted by Supabase in Ireland. It holds your email address, your encrypted snippets and when each one last changed. From that we can tell roughly how many snippets you have and how big they are, but not what they say.</p>
           <p>If you use Snipo on the web and choose to stay signed in, your browser keeps your sign-in. If you don&apos;t, it is gone when you close the tab.</p>
           <p>Snipo has to notice what you type to spot a shortcut. The Windows, Mac and Linux apps keep at most the last 64 characters in memory, and never save or send them. Password fields are left alone. How often you use each snippet is counted on your computer only.</p>
-          <p>The Windows, Mac and Linux apps ask GitHub every six hours whether there is a new version, and tell you if there is. The request says nothing about you or your snippets, though GitHub receives your IP address. Nothing is installed by itself.</p>
+          <p>The Windows, Mac and Linux apps ask GitHub every six hours whether there is a new version, and tell you if there is. Snipo from the Microsoft Store does not: the Store updates it. The request says nothing about you or your snippets, though GitHub receives your IP address. Nothing is installed by itself.</p>
           <p>You can delete your account, and everything stored with it, on <a href="https://snipo.app4arc.com/account">your account page</a>.</p>
           <h2 id="contact">When you write to us</h2>
           <p>We use your message, name and address to reply to you, and for nothing else. Our mailbox is hosted by Zoho Mail in India.</p>
