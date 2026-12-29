@@ -18,7 +18,7 @@ import { Steps } from "@/components/Steps";
 import { TopBar } from "@/components/TopBar";
 import { ThemeButton } from "@/components/ThemeButton";
 import { getCatalog, getVersions } from "@/lib/github";
-import { ROOT } from "@/lib/hosts";
+import { ROOT, siteUrl } from "@/lib/hosts";
 import { date, platform, size } from "@/lib/format";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await load((await params).slug);
   if (!found) return { title: "No app here" };
   const { app } = found;
-  const url = `https://${ROOT}/${app.slug}`;
+  const url = siteUrl(app.slug);
   return {
     title: app.tagline ? `${app.name}: ${app.tagline}` : app.name,
     description: app.description || app.tagline,
@@ -78,7 +78,7 @@ export default async function AppSite({ params }: Props) {
     <>
       <TopBar>
         <a className="brand" href="#top"><AppIcon app={app} />{app.name}</a>
-        <nav className="nav"><a href="/apps">All apps</a><ThemeButton />{snipo && <a className="btn small" href={`${app.webUrl}/account`}>Sign in</a>}{special && latest && <a className="btn small topget" href={latest.files[0].url}>Download</a>}</nav>
+        <nav className="nav"><a href={`https://${ROOT}/apps`}>All apps</a><ThemeButton />{snipo && <a className="btn small" href={`${app.webUrl}/account`}>Sign in</a>}{special && latest && <a className="btn small topget" href={latest.files[0].url}>Download</a>}</nav>
       </TopBar>
       <main id="top" className={special ? "compact" : undefined}>
         {special ? <><ClipoHero>{say}</ClipoHero><ClipoStory /></> : snipo ? (
@@ -134,7 +134,7 @@ export default async function AppSite({ params }: Props) {
           </Scene>
         )}
       </main>
-      <footer className="foot"><div className="wrap"><a className="by" href="/"><Mark className="mark" />Made by App4Arc</a>{latest && app.releasesRepo && <a href={`https://github.com/${app.releasesRepo}/releases`}>All versions</a>}{app.sourceUrl && <a href={app.sourceUrl}>Source code</a>}</div></footer>
+      <footer className="foot"><div className="wrap"><a className="by" href={`https://${ROOT}`}><Mark className="mark" />Made by App4Arc</a>{latest && app.releasesRepo && <a href={`https://github.com/${app.releasesRepo}/releases`}>All versions</a>}{app.sourceUrl && <a href={app.sourceUrl}>Source code</a>}</div></footer>
     </>
   );
 }

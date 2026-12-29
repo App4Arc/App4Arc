@@ -21,19 +21,19 @@
 
 Windows-style Alt+Tab and Dock previews for your Mac.
 
-<a href="https://app4arc.com/tabomac"><img src=".github/readme/tabomac.webp" width="620" alt="TaboMac switches between open windows and shows previews above the Dock"></a>
+<a href="https://tabomac.app4arc.com"><img src=".github/readme/tabomac.webp" width="620" alt="TaboMac switches between open windows and shows previews above the Dock"></a>
 
-<a href="https://app4arc.com/tabomac/download"><img src=".github/readme/button-download.svg" height="40" alt="Download TaboMac for Mac"></a>
-<a href="https://app4arc.com/tabomac"><img src=".github/readme/button-try.svg" height="40" alt="Try TaboMac in your browser"></a>
+<a href="https://tabomac.app4arc.com/download"><img src=".github/readme/button-download.svg" height="40" alt="Download TaboMac for Mac"></a>
+<a href="https://tabomac.app4arc.com"><img src=".github/readme/button-try.svg" height="40" alt="Try TaboMac in your browser"></a>
 
 ## ClipoMac
 
 Clipboard history for your Mac, encrypted on disk.
 
-<a href="https://app4arc.com/clipomac"><img src=".github/readme/clipomac.webp" width="620" alt="Copied things fly into ClipoMac's list, and a click pastes one again"></a>
+<a href="https://clipomac.app4arc.com"><img src=".github/readme/clipomac.webp" width="620" alt="Copied things fly into ClipoMac's list, and a click pastes one again"></a>
 
-<a href="https://app4arc.com/clipomac/download"><img src=".github/readme/button-download.svg" height="40" alt="Download ClipoMac for Mac"></a>
-<a href="https://app4arc.com/clipomac"><img src=".github/readme/button-try.svg" height="40" alt="Try ClipoMac in your browser"></a>
+<a href="https://clipomac.app4arc.com/download"><img src=".github/readme/button-download.svg" height="40" alt="Download ClipoMac for Mac"></a>
+<a href="https://clipomac.app4arc.com"><img src=".github/readme/button-try.svg" height="40" alt="Try ClipoMac in your browser"></a>
 
 ## Snipo
 
@@ -42,7 +42,7 @@ Type a short code. Get the whole text.
 <a href="https://app4arc.com/snipo"><img src=".github/readme/snipo.webp" width="620" alt="Typing /home and pressing Enter puts in a whole address"></a>
 
 <a href="https://app4arc.com/snipo"><img src=".github/readme/button-snipo.svg" height="40" alt="Download Snipo for Windows, Mac or Linux"></a>
-<a href="https://snipo-app4arc.vercel.app"><img src=".github/readme/button-web.svg" height="40" alt="Use Snipo on the web"></a>
+<a href="https://snipo.app4arc.com"><img src=".github/readme/button-web.svg" height="40" alt="Use Snipo on the web"></a>
 
 <br><br>
 

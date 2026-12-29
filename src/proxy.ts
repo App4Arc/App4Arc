@@ -1,10 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { movedUrl } from "@/lib/hosts";
+import { route } from "@/lib/hosts";
 
-// Sends visitors of the old addresses, such as clipomac.app4arc.mahmudulmashrafe.com, to the new one.
+// Shows an app's page at its own address, such as clipomac.app4arc.com, and sends visitors of old addresses to the new ones.
 export function proxy(req: NextRequest) {
-  const moved = movedUrl(req.headers.get("host"), req.nextUrl.pathname);
-  return moved ? NextResponse.redirect(moved + req.nextUrl.search, 307) : NextResponse.next();
+  const { moved, show } = route(req.headers.get("host"), req.nextUrl.pathname);
+  if (moved) return NextResponse.redirect(moved + req.nextUrl.search, 307);
+  return show ? NextResponse.rewrite(new URL(show + req.nextUrl.search, req.url)) : NextResponse.next();
 }
 
 export const config = { matcher: ["/((?!_next/).*)"] };

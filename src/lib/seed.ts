@@ -75,7 +75,7 @@ export const seed: Catalog = {
     screenshots: [],
     releasesRepo: "App4Arc/snipo",
     sourceUrl: "",
-    webUrl: "https://snipo-app4arc.vercel.app",
+    webUrl: "https://snipo.app4arc.com",
     hidden: false,
     versions: [],
     createdAt: "2026-12-28T00:00:00.000Z",
