@@ -1,7 +1,13 @@
 /** @type {import('next').NextConfig} */
 export default {
   poweredByHeader: false,
-  allowedDevOrigins: ["*.localhost"],
+  // An app's page is at /<app>. Every other page comes first.
+  async rewrites() {
+    return { fallback: [
+      { source: "/:slug([a-z0-9-]+)", destination: "/s/:slug" },
+      { source: "/:slug([a-z0-9-]+)/download", destination: "/s/:slug/download" },
+    ] };
+  },
   async headers() {
     return [{
       source: "/(.*)",

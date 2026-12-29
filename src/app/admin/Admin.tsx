@@ -38,7 +38,7 @@ export function Admin({ initial, links, problem }: { initial: App[]; links: Link
   const [notice, setNotice] = useState<{ text: string; url?: string; bad?: boolean } | null>(null);
   const [copied, setCopied] = useState("");
   const url = (slug: string) => links.base.replace("SLUG", slug);
-  const label = (a: App) => links.sample.replace("SLUG", a.name.toLowerCase() === a.slug ? a.name : a.slug);
+  const label = (a: App) => links.sample.replace("SLUG", a.slug);
 
   async function remove(a: App) {
     if (!confirm(`Take ${a.name}'s site offline?\n\nIts page and link stop working. The files stay in GitHub Releases.`)) return;

@@ -1,13 +1,13 @@
 # App sites
 
-Upload an app once and it gets its own website and link.
+Upload an app once and it gets its own page and link.
 
 | Address | What it is |
 | --- | --- |
-| `app4arc.mahmudulmashrafe.com` | App4Arc's company site: Home, Apps, About, Contact and Privacy |
-| `clipomac.app4arc.mahmudulmashrafe.com` | ClipoMac's own site |
-| `clipomac.app4arc.mahmudulmashrafe.com/download` | Always downloads the newest file |
-| `app4arc.mahmudulmashrafe.com/admin` | Where you add, update and remove apps |
+| `app4arc.vercel.app` | App4Arc's company site: Home, Apps, About, Contact and Privacy |
+| `app4arc.vercel.app/clipomac` | ClipoMac's own page |
+| `app4arc.vercel.app/clipomac/download` | Always downloads the newest file |
+| `app4arc.vercel.app/admin` | Where you add, update and remove apps |
 
 Files are stored in GitHub Releases. The app list and images are stored in the same GitHub repo, so there is no database.
 
@@ -28,16 +28,10 @@ Note the expiry date. When it expires, make a new one and replace `GITHUB_TOKEN`
 | `ADMIN_PASSWORD` | A password you choose, 12 characters or more |
 | `GITHUB_REPO` | `mahmudulmashrafe/app-files` |
 | `GITHUB_TOKEN` | The token from step 2 |
-| `ROOT_DOMAIN` | `app4arc.mahmudulmashrafe.com` |
 
-**4. Add the addresses.** In the Vercel project, open Settings → Domains and add both:
-
-- `app4arc.mahmudulmashrafe.com`
-- `*.app4arc.mahmudulmashrafe.com`
-
-The site used to be at `app.mahmudulmashrafe.com`. Keep that domain and `*.app.mahmudulmashrafe.com` in Vercel too, so old links are sent on to the new address.
-
-The second one covers every app you add later. It works without extra DNS records because the domain already uses Vercel's nameservers. Use the same Vercel account that holds the domain.
+**4. The address.** The site is `app4arc.vercel.app`, set in `src/lib/hosts.ts`. It used to be at `app4arc.mahmudulmashrafe.com`, with each app
+on its own subdomain, and before that at `app.mahmudulmashrafe.com`. A Vercel project in the founder's own account still holds those
+addresses and sends visitors on (`src/proxy.ts`). TaboMac and Snipo have old addresses built in, so keep it.
 
 ## Add an app
 
@@ -48,7 +42,7 @@ Open `/admin`, sign in and choose **Add an app**. There are two ways to supply t
 
 A Mac `.app` is really a folder, so upload a `.dmg` or `.zip` of it.
 
-Removing an app takes its site down. Its files stay in GitHub Releases until you delete them there.
+Removing an app takes its page down. Its files stay in GitHub Releases until you delete them there.
 
 ## The company pages
 
@@ -69,4 +63,4 @@ npm install
 npm run demo
 ```
 
-This uses a pretend GitHub, so nothing real changes. Open http://localhost:3000/admin and sign in with `demo-password-123`. App sites open at addresses like http://clipomac.localhost:3000 (use Chrome or Firefox).
+This uses a pretend GitHub, so nothing real changes. Open http://localhost:3000/admin and sign in with `demo-password-123`. App pages open at addresses like http://localhost:3000/clipomac.

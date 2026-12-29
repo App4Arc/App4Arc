@@ -1,4 +1,4 @@
-import { headers } from "next/headers";
+import { connection } from "next/server";
 import { ArrowDownToLine } from "lucide-react";
 import { AppIcon } from "@/components/AppIcon";
 import { Scene, type Ground } from "@/components/Scene";
@@ -10,14 +10,14 @@ import { platform } from "@/lib/format";
 const MODELS: Record<string, Ground> = { clipomac: "icon", tabomac: "tabo", snipo: "snipo" };
 
 export async function AppList({ level: Name = "h2" }: { level?: "h2" | "h3" }) {
-  const host = (await headers()).get("host");
+  await connection(); // new releases show up by themselves
   const visible = (await getCatalog()).apps.filter((a) => !a.hidden);
   const apps = await Promise.all(visible.map(async (app) => ({ app, files: (await getVersions(app))[0]?.files ?? [] })));
   if (!apps.length) return <p className="hint">No apps here yet. Check back soon.</p>;
   return (
     <ul className="apps">
       {apps.map(({ app, files }) => {
-        const url = siteUrl(app.slug, host);
+        const url = siteUrl(app.slug);
         const p = files[0] && platform(files[0]);
         const model = MODELS[app.slug];
         return (

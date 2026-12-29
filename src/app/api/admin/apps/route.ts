@@ -1,3 +1,4 @@
+import { TAKEN } from "@/lib/hosts";
 import { revalidateTag } from "next/cache";
 import { adminOnly } from "@/lib/auth";
 import { changeCatalog, checkReleases, TAG } from "@/lib/github";
@@ -19,6 +20,7 @@ export const POST = adminOnly(async (req) => {
   const catalog = await changeCatalog(`${body.isNew ? "Add" : "Update"} ${details.name}`, (c) => {
     const at = c.apps.findIndex((a) => a.slug === slug);
     if (body.isNew) {
+      if (TAKEN.includes(slug)) throw new InputError(`"${slug}" is a page of this site. Pick another link name.`);
       if (at >= 0) throw new InputError(`You already have an app at "${slug}". Pick another link name.`);
       c.apps.unshift({ slug, ...details, versions: [], createdAt: new Date().toISOString() });
     } else {

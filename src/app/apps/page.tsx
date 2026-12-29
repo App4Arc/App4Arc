@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Apps() {
   return (
     <Shell at="/apps">
-      <div className="wrap page"><h1>Apps</h1><p className="intro">Every app has its own site with a download, an install guide and what it needs to run.</p><AppList /></div>
+      <div className="wrap page"><h1>Apps</h1><p className="intro">Every app has its own page with a download, an install guide and what it needs to run.</p><AppList /></div>
     </Shell>
   );
 }

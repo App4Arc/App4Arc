@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import { missingSettings, signedIn } from "@/lib/auth";
 import { getCatalog, repoStatus } from "@/lib/github";
 import { displayHost, siteUrl } from "@/lib/hosts";
@@ -7,6 +6,8 @@ import { ThemeButton } from "@/components/ThemeButton";
 import { Admin, Login } from "./Admin";
 
 export const metadata: Metadata = { title: "Manage apps", robots: { index: false } };
+
+export const dynamic = "force-dynamic";
 
 const HELP: Record<string, string> = {
   ADMIN_PASSWORD: "the password you will type here, 12 characters or more",
@@ -16,7 +17,6 @@ const HELP: Record<string, string> = {
 
 export default async function Page() {
   const missing = missingSettings();
-  const host = (await headers()).get("host");
   let body;
   if (missing.length) {
     body = (
@@ -29,7 +29,7 @@ export default async function Page() {
     body = <Login />;
   } else {
     const { apps } = await getCatalog().catch(() => ({ apps: [] }));
-    const links = { sample: displayHost({ slug: "SLUG", name: "" }), base: siteUrl("SLUG", host) };
+    const links = { sample: displayHost({ slug: "SLUG" }), base: siteUrl("SLUG") };
     body = <Admin initial={apps} links={links} problem={await repoStatus()} />;
   }
   return <><header className="top" data-solid="true"><div className="wrap"><span className="brand">Manage apps</span><nav className="nav"><a href="/">All apps</a><ThemeButton /></nav></div></header><main>{body}</main></>;

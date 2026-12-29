@@ -1,38 +1,26 @@
-export const ROOT = (process.env.ROOT_DOMAIN || "app4arc.mahmudulmashrafe.com").toLowerCase();
+export const ROOT = "app4arc.vercel.app";
 
-/** The address used before the move. Links to it are sent on to ROOT. */
-const OLD_ROOT = "app.mahmudulmashrafe.com";
+/** Addresses used before. Links to them are sent on to ROOT. */
+const OLD_ROOTS = ["app4arc.mahmudulmashrafe.com", "app.mahmudulmashrafe.com"];
 
-/** "clipomac.<old root>" gives "clipomac.<ROOT>". A host that hasn't moved gives null. */
-export function movedHost(host: string | null): string | null {
+/** Pages of the company site. An app can't use these names, since its page would sit at the same address. */
+export const TAKEN = ["about", "admin", "api", "apps", "arcs", "contact", "download", "install", "privacy", "s", "scene", "seed"];
+
+/** The new address for a request to an old one: "clipomac.<old root>/download" gives "https://<ROOT>/clipomac/download". */
+export function movedUrl(host: string | null, path: string): string | null {
   const name = (host || "").toLowerCase().split(":")[0];
-  if (ROOT === OLD_ROOT) return null;
-  if (name === OLD_ROOT) return ROOT;
-  return name.endsWith("." + OLD_ROOT) ? name.slice(0, -OLD_ROOT.length) + ROOT : null;
-}
-
-/** "clipomac.app4arc.mahmudulmashrafe.com" gives "clipomac". Any other host gives null. */
-export function slugFromHost(host: string | null): string | null {
-  const name = (host || "").toLowerCase().split(":")[0];
-  for (const root of [ROOT, "localhost"]) {
-    if (name.endsWith("." + root)) {
-      const sub = name.slice(0, -root.length - 1);
-      if (!sub.includes(".")) return sub;
+  for (const old of OLD_ROOTS) {
+    if (name === old) return `https://${ROOT}${path}`;
+    if (name.endsWith("." + old)) {
+      const app = `https://${ROOT}/${name.slice(0, -old.length - 1)}`;
+      return path === "/" ? app : path === "/download" ? app + path : `https://${ROOT}${path}`;
     }
   }
   return null;
 }
 
-/** The address of an app's site, for the place this page is being viewed from. */
-export function siteUrl(slug: string, host: string | null): string {
-  const [name, port] = (host || "").toLowerCase().split(":");
-  if (name === "localhost" || name.endsWith(".localhost")) return `http://${slug}.localhost${port ? ":" + port : ""}`;
-  // On a *.vercel.app address there are no app subdomains, so use a path.
-  if (name.endsWith(".vercel.app")) return `/s/${slug}`;
-  return `https://${slug}.${ROOT}`;
-}
+/** The address of an app's page on this site. */
+export const siteUrl = (slug: string) => `/${slug}`;
 
-/** Address as people read it. Capitals are kept: browsers treat them the same. */
-export function displayHost(app: { slug: string; name: string }): string {
-  return `${app.name.toLowerCase() === app.slug ? app.name : app.slug}.${ROOT}`;
-}
+/** Address as people read it. */
+export const displayHost = (app: { slug: string }) => `${ROOT}/${app.slug}`;

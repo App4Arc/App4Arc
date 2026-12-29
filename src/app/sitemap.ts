@@ -8,6 +8,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const apps = (await getCatalog()).apps.filter((a) => !a.hidden);
   return [
     ...["", "/apps", "/about", "/contact", "/privacy"].map((p) => ({ url: `https://${ROOT}${p}` })),
-    ...apps.map((a) => ({ url: `https://${a.slug}.${ROOT}` })),
+    ...apps.map((a) => ({ url: `https://${ROOT}/${a.slug}` })),
   ];
 }
