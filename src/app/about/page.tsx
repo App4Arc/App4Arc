@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import { Arches } from "@/components/company/Arches";
 import { Shell } from "@/components/company/Shell";
 import { EMAIL } from "@/lib/company";
 import { siteUrl } from "@/lib/hosts";
+import { tags } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About App4Arc",
+export const metadata = tags({
+  title: "About App4Arc, a software company in Dhaka, Bangladesh",
   description: "App4Arc is a small software company in Dhaka, Bangladesh. Read what we make, how we choose what to build and what we promise about your data.",
-  alternates: { canonical: "/about" },
-};
+  url: "/about",
+});
 
 export default function About() {
   return (

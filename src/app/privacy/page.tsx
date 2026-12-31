@@ -1,8 +1,12 @@
-import type { Metadata } from "next";
 import { Shell } from "@/components/company/Shell";
 import { EMAIL } from "@/lib/company";
+import { tags } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Privacy at App4Arc", description: "What App4Arc's website, ClipoMac, TaboMac and Snipo store, where it is kept, who else receives it and how to have it deleted.", alternates: { canonical: "/privacy" } };
+export const metadata = tags({
+  title: "Privacy policy | App4Arc",
+  description: "What App4Arc's website, ClipoMac, TaboMac and Snipo store, where it is kept, who else receives it and how to have it deleted.",
+  url: "/privacy",
+});
 
 export default function Privacy() {
   return (

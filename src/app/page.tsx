@@ -1,34 +1,21 @@
-import type { Metadata } from "next";
 import { AppList } from "@/components/AppList";
+import { Data } from "@/components/Data";
 import { Arches } from "@/components/company/Arches";
 import { Shell } from "@/components/company/Shell";
 import { Values } from "@/components/company/Values";
-import { COMPANY, EMAIL, SUMMARY } from "@/lib/company";
-import { ROOT } from "@/lib/hosts";
+import { COMPANY, SUMMARY } from "@/lib/company";
+import { companyData, tags } from "@/lib/seo";
 
-const title = `${COMPANY}: useful apps that stay out of your way`;
-export const metadata: Metadata = {
-  title,
-  description: SUMMARY,
-  alternates: { canonical: "/" },
-  openGraph: { title, description: SUMMARY, url: "/", siteName: COMPANY, images: { url: "/arcs/share.jpg", width: 1200, height: 630 } },
-  twitter: { card: "summary_large_image" },
-};
-
-const about = {
-  "@context": "https://schema.org", "@type": "Organization", name: COMPANY, url: `https://${ROOT}`, logo: `https://${ROOT}/arcs/logo.png`,
-  email: EMAIL, description: SUMMARY,
-  address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
-};
+export const metadata = tags({ title: `${COMPANY}: free apps for Mac, Windows and Linux`, description: SUMMARY, url: "/" });
 
 export default function Home() {
   return (
     <Shell>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(about) }} />
+      <Data of={companyData} />
       <Arches className="cohero">
         <div className="wrap over">
           <h1>Useful apps that stay out of your way</h1>
-          <p>App4Arc is a small software company in Dhaka. We make apps that do one job, then leave you to yours.</p>
+          <p>App4Arc is a small software company in Dhaka. We make free apps for Mac, Windows and Linux that do one job, then leave you to yours.</p>
           <div className="dls"><a className="btn big" href="#apps">See our apps</a><a className="btn big plain" href="/about">About App4Arc</a></div>
         </div>
       </Arches>

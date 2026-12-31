@@ -7,8 +7,10 @@ import { ROOT } from "@/lib/hosts";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${ROOT}`),
-  title: `${COMPANY}: useful apps that stay out of your way`,
+  title: COMPANY,
   description: SUMMARY,
+  // Lets search results show a large picture and as much text as fits.
+  robots: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
 };
 
 // Light unless the visitor picked dark. Runs before the page paints, so the wrong theme never flashes.

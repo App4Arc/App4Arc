@@ -7,6 +7,7 @@ import { ArrowDownToLine } from "lucide-react";
 import { ClipoHero } from "@/components/clipomac/Hero";
 import { ClipoInstall } from "@/components/clipomac/Install";
 import { ClipoStory } from "@/components/clipomac/Story";
+import { Data } from "@/components/Data";
 import { Download } from "@/components/Download";
 import { Mark } from "@/components/company/Mark";
 import { Scene } from "@/components/Scene";
@@ -19,6 +20,7 @@ import { TopBar } from "@/components/TopBar";
 import { ThemeButton } from "@/components/ThemeButton";
 import { getCatalog, getVersions } from "@/lib/github";
 import { ROOT, siteUrl } from "@/lib/hosts";
+import { appData, appTags } from "@/lib/seo";
 import { date, platform, size } from "@/lib/format";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -31,15 +33,7 @@ const load = cache(async (slug: string) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await load((await params).slug);
   if (!found) return { title: "No app here" };
-  const { app } = found;
-  const url = siteUrl(app.slug);
-  return {
-    title: app.tagline ? `${app.name}: ${app.tagline}` : app.name,
-    description: app.description || app.tagline,
-    alternates: { canonical: url },
-    openGraph: { title: app.name, description: app.tagline, url, images: app.screenshots[0] || app.icon || undefined },
-    icons: app.icon || undefined,
-  };
+  return { ...appTags(found.app), icons: found.app.icon || undefined };
 }
 
 export default async function AppSite({ params }: Props) {
@@ -76,6 +70,7 @@ export default async function AppSite({ params }: Props) {
   );
   return (
     <>
+      <Data of={appData(app, latest)} />
       {/* Snipo's emails link to its first page, with sign-in details after the #. Its /link page explains what to do next. */}
       {snipo && <script dangerouslySetInnerHTML={{ __html: `if(/[#&?](access_token|error|error_code)=/.test(location.hash+location.search))location.replace("/link"+location.search+location.hash)` }} />}
       <TopBar>

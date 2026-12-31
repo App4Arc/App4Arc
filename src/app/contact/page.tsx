@@ -1,11 +1,15 @@
-import type { Metadata } from "next";
 import { Code2, Mail, MapPin } from "lucide-react";
 import { ContactForm } from "@/components/company/ContactForm";
 import { CopyEmail } from "@/components/company/CopyEmail";
 import { Shell } from "@/components/company/Shell";
 import { GITHUB } from "@/lib/company";
+import { tags } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Contact App4Arc", description: "Send App4Arc a message to get help with ClipoMac, TaboMac or Snipo, report a bug or suggest an idea, or email mail@app4arc.com.", alternates: { canonical: "/contact" } };
+export const metadata = tags({
+  title: "Contact App4Arc: app help and bug reports",
+  description: "Send App4Arc a message to get help with ClipoMac, TaboMac or Snipo, report a bug or suggest an idea, or email mail@app4arc.com.",
+  url: "/contact",
+});
 
 export default function Contact() {
   return (

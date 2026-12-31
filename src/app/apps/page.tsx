@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { AppList } from "@/components/AppList";
 import { Shell } from "@/components/company/Shell";
+import { tags } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Apps by App4Arc",
+export const metadata = tags({
+  title: "Free apps for Mac, Windows and Linux | App4Arc",
   description: "Download ClipoMac (clipboard history for Mac), TaboMac (Alt+Tab window switching for Mac) and Snipo (text shortcuts for Windows, Mac and Linux).",
-  alternates: { canonical: "/apps" },
-};
+  url: "/apps",
+});
 
 export default function Apps() {
   return (
