@@ -22,16 +22,21 @@ function current(path: string): string {
 /** Vercel's own address for this site. It shows nothing, so that the site has one address. */
 const UNUSED = "app4arc.vercel.app";
 
+const hostName = (host: string | null) => (host || "").toLowerCase().split(":")[0];
+
+/** The app whose own address this is, if any. */
+export const appAt = (host: string | null) => OWN_ADDRESS.find((slug) => hostName(host) === `${slug}.${ROOT}`);
+
 /** What to do with a request: refuse it, send it to another address, show an app's page, or none of these. */
 export function route(host: string | null, path: string): { gone?: boolean; moved?: string; show?: string } {
-  const name = (host || "").toLowerCase().split(":")[0];
+  const name = hostName(host);
   if (name === UNUSED) return { gone: true };
   if (name === ROOT) {
     if (/^\/snipo(\/|$)/.test(path)) return { show: "/nothing/here" }; // taken away on purpose, without a redirect
     const now = current(path);
     return now === `https://${ROOT}${path}` ? {} : { moved: now };
   }
-  const app = OWN_ADDRESS.find((slug) => name === `${slug}.${ROOT}`);
+  const app = appAt(host);
   if (!app || path.includes(".")) return {}; // pictures and other files are the same at every address
   if (path === "/") return { show: `/s/${app}` };
   if (path === "/download") return { show: `/s/${app}/download` };
